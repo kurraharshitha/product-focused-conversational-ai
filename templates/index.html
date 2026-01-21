@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LUCA AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Focused-AI Assistant</h2>
+
+    <div class="chat-box">
+        {% for msg in history %}
+            {% if msg.role == 'user' %}
+                <div class="user"><b>You:</b> {{ msg.content }}</div>
+            {% else %}
+                <div class="ai"><b>LUCA:</b> {{ msg.content }}</div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <form method="post" action="/web-chat">
+        <input type="text" name="message" placeholder="Type your message" required>
+        <button type="submit">Send</button>
+    </form>
+
+    <br>
+
+    <!-- Voice input button -->
+    <button onclick="startVoice()">🎤 Speak</button>
+</div>
+
+<script>
+function startVoice() {
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.onresult = function(event) {
+        document.querySelector('input[name="message"]').value =
+            event.results[0][0].transcript;
+    };
+    recognition.start();
+}
+</script>
+
+</body>
+</html>
